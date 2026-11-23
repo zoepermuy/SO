@@ -44,5 +44,6 @@ int buscarBloqueMmap(const char *nombre);
 int buscarBloqueDireccion(void *dir);
 void vaciarMemoria(void);
 void cerrarArchivoMapeado(int id);
+void listarMemoriaTipo(int mode);
 
 #endif

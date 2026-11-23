@@ -8,7 +8,7 @@
 #include "start.h"
 
 
-#define TAMANO 2048 //para recurse
+#define TAMANO 4098 //para recurse
 
 
 void AniadirAlPath(char *dir)
@@ -747,7 +747,7 @@ void do_AllocateCreateShared (char *tr[])
    void *p;
 
    if (tr[0]==NULL || tr[1]==NULL) {
-		listarMemoria();
+		listarMemoriaTipo(T_SHARED);
 		return;
    }
   
@@ -770,7 +770,7 @@ void do_AllocateShared (char *tr[])
    void *p;
 
    if (tr[0]==NULL) {
-		listarMemoria();
+		listarMemoriaTipo(T_SHARED);
 		return;
    }
   
@@ -787,7 +787,7 @@ void do_AllocateMalloc(char *tr[]) {
     void *mem;
     
     if (tr[0] == NULL) {
-            listarMemoria();
+            listarMemoriaTipo(T_MALLOC);
         } else {
             tam = atol(tr[0]);
             if (tam==0) {
@@ -836,7 +836,7 @@ void do_AllocateMmap(char *arg[])
     int protection=0;
      
     if (arg[0]==NULL) {
-        listarMemoria();
+        listarMemoriaTipo(T_MMAP);
         return;
     }
 
@@ -881,7 +881,7 @@ void Cmd_allocate(char *arg[]) {
 void do_DeallocateMalloc(char *arg[]) {
     size_t tam;
      if (arg[0] == NULL) {
-            listarMemoria();
+            listarMemoriaTipo(T_MALLOC);
             return;
         } else {
             tam = atol(arg[0]); //si es negativo no va a haber bloque asignado de ese tamaño
@@ -898,7 +898,7 @@ void do_DeallocateShared (char *arg[]) {
     key_t clave;
 
     if (arg[0] == NULL)  {
-        listarMemoria();
+        listarMemoriaTipo(T_SHARED);
         return;
     } else {
         clave = atol(arg[0]);
@@ -916,7 +916,7 @@ void do_DeallocateMmap (char *arg[]) {
     char *nombre;
 
     if (arg[0] == NULL) {
-        listarMemoria();
+        listarMemoriaTipo(T_MMAP);
         return;
     }
     
@@ -1284,8 +1284,8 @@ void do_pmap (void) /*sin argumentos*/
 }
 
 void do_funcs() {
-    printf("Funciones programa\t%p,\t%p,\t%p\n", Cmd_list, Cmd_autores, Cmd_sysinfo);
-    printf("Funciones libreria\t%p,\t%p,\t%p\n", printf, perror, malloc);
+    printf("Funciones programa %18p,%18p,%18p\n", Cmd_list, Cmd_autores, Cmd_sysinfo);
+    printf("Funciones libreria %18p,%18p,%18p\n", printf, perror, malloc);
 }
 
 //VARIABLES GLOBALES INICIALIZADAS
@@ -1301,11 +1301,11 @@ void do_vars() {
     static int static1=5, static2=10, static3=15;
     static int static4, static5, static6;
 
-    printf("Variables locales\t%p,\t%p,\t%p\n", &local1, &local2, &local3);
-    printf("Variables globales\t%p,\t%p,\t%p\n", &global1, &global2, &global3);
-    printf("Variables globales (N. I.)\t%p,\t%p,\t%p\n", &global4, &global5, &global6);
-    printf("Variables estaticas\t%p,\t%p,\t%p\n", &static1, &static2, &static3);
-    printf("Variables estaticas (N. I.)\t%p,\t%p,\t%p\n", &static4, &static5, &static6);
+    printf("Variables locales %18p,%18p,%18p\n", &local1, &local2, &local3);
+    printf("Variables globales %18p,%18p,%18p\n", &global1, &global2, &global3);
+    printf("Var globales (N. I.) %18p,%18p,%18p\n", &global4, &global5, &global6);
+    printf("Variables estaticas %18p,%18p,%18p\n", &static1, &static2, &static3);
+    printf("Var estaticas (N. I.) %18p,%18p,%18p\n", &static4, &static5, &static6);
 }
 
 void Cmd_memory(char *arg[]) {

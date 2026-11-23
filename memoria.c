@@ -201,3 +201,47 @@ void vaciarMemoria() {
         }
     }
 }
+
+
+void listarMemoriaTipo(int mode) {
+    struct tm *iTiempo;
+    char iTiempoString[64];
+    
+
+    switch (mode) {
+        case T_MALLOC:
+            printf("******Lista de bloques asignados malloc para el proceso %d\n", getpid());
+            for (int i = 0; i < MAX_MEM; i++) {
+                if (memoria[i].mem != NULL && memoria[i].tipo == mode) {
+                    iTiempo = localtime(&memoria[i].fecha);
+                    strftime(iTiempoString, 64, "%b %e %H:%M", iTiempo);
+                    printf("\t%p\t%17zu %s malloc", memoria[i].mem, memoria[i].tam, iTiempoString);
+                    printf("\n");
+                }
+                }
+        break;
+        case T_SHARED:
+            printf("******Lista de bloques asignados shared para el proceso %d\n", getpid());
+            for (int i = 0; i < MAX_MEM; i++) {
+                if (memoria[i].mem != NULL && memoria[i].tipo == mode) {
+                    iTiempo = localtime(&memoria[i].fecha);
+                    strftime(iTiempoString, 64, "%b %e %H:%M", iTiempo);
+                    printf("\t%p\t%17zu %s shared (key %d)", memoria[i].mem, memoria[i].tam, iTiempoString, memoria[i].clave);
+                    printf("\n");
+                }
+            }
+        break;
+        case T_MMAP:
+        printf("******Lista de bloques asignados mmap para el proceso %d\n", getpid());
+            for (int i = 0; i < MAX_MEM; i++) {
+                if (memoria[i].mem != NULL && memoria[i].tipo == mode) {
+                    iTiempo = localtime(&memoria[i].fecha);
+                    strftime(iTiempoString, 64, "%b %e %H:%M", iTiempo);
+                    printf("\t%p\t%17zu %s %s (descriptor %d)", memoria[i].mem, memoria[i].tam, iTiempoString, memoria[i].nombre, memoria[i].df);
+                    printf("\n");
+                }
+            }
+        break;
+    }
+
+}
