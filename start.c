@@ -1327,3 +1327,6 @@ void Cmd_memory(char *arg[]) {
         printf("Opcion %s no contemplada\n", arg[0]);
     }
 }
+
+
+void Cmd_
