@@ -1331,6 +1331,8 @@ void Cmd_memory(char *arg[]) {
 }
 
 
+/* PRACTICA 3 */
+
 void Cmd_getuid(char *arg[]) {
     uid_t real, efectiva, salvada;
     struct passwd *usuario;
@@ -1407,8 +1409,36 @@ void Cmd_prio(char *arg[]) {
         prio = strtoi (arg[1], NULL, 10);
         if (setpriority(PRIO_PROCESS, pid, prio)==-1) 
             perror("Imposible cambiar la prioridad del proceso");
-
-            //COMPROBAR SALIDAS
     }
 }
 
+void Cmd_jobs(char *arg[]) {
+    listar2Plano();
+}
+
+void Cmd_deljobs(char *arg[]) {
+    if (arg[0]==NULL) {
+        listar2Plano();
+        return;
+    }
+
+    if (!strcmp(arg[0], "-term")) {
+        borrar2Plano(TP_FINISHED);
+    } else if (!strcmp(arg[0], "-sig")) {
+        borrar2Plano(TP_SIGNALED);
+    }
+    listar2Plano();
+}
+
+
+void Cmd_fork (char *tr[])
+{
+	pid_t pid;
+	
+	if ((pid=fork())==0){
+        vaciarProcesos2Plano();
+		printf ("ejecutando proceso %d\n", getpid());
+	}
+	else if (pid!=-1)
+		waitpid (pid,NULL,0);
+}

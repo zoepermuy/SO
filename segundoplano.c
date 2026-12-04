@@ -167,44 +167,47 @@ void listar2Plano(void) {
    }
 }
 
-void aniadirSegundoPlano(pid_t pid, char *arg[]) {
+void aniadir2Plano(pid_t pid, char *arg[]) {
     pPos n, p;
-    size_t tam = 1;
+    size_t buffercomando = 0;
     int i;
 
+    //Reservar espacio para el nodo
     if ((n = malloc(sizeof(struct pNode))) == NULL) {
-        perror("Imposible anadir proceso");
-        return;
+      perror("Imposible anadir proceso");
+      return;
     }
+
+    //Medir el malloc de commandLine y hacerlo
     for (i = 0; arg[i] != NULL; i++)
-        tam += strlen(arg[i]) + 1;
-    if ((n->commandLine = malloc(tam)) == NULL) {
-        perror("Imposible anadir proceso");
-        free(n);
-        return;
+      buffercomando += strlen(arg[i]) + 1;
+    if ((n->commandLine = malloc(buffercomando)) == NULL) {
+      perror("Imposible anadir proceso");
+      free(n);
+      return;
     }
-    n->commandLine[0] = '\0';
+
+    n->commandLine[0] = '\0'; //para que strcat empiece por el prinicpio (por si hay basura en la reserva del malloc)
     for (i = 0; arg[i] != NULL; i++) {
-        if (i > 0) strcat(n->commandLine, " ");
-        strcat(n->commandLine, arg[i]);
+      if (i > 0) //para que no ponga un espacio inicial
+         strcat(n->commandLine, " "); //juntar los elementos del array arg[]
+      strcat(n->commandLine, arg[i]);
     }
     n->pid = pid;
     n->fecha = time(NULL);
     n->status = TP_ACTIVE;
-    n->valor = 0;
+    n->value = 0;
     n->next = NULL;
 
-    if (lista == NULL) lista = n;
+    //conectar el nodo
+    if (PROCESOS == NULL)
+      PROCESOS = n;
     else {
-        for (p = lista; p->next != NULL; p = p->next);
-        p->next = n;
+      for (p = PROCESOS; p->next != NULL; p = p->next);
+      p->next = n;
     }
 }
-void aniadir2Plano(void); //IMPLEMENTAR
 
-
-
-void vaciarProcesos2Plano(void); //IMPLEMENTAR
 void vaciarSegundoPlano(void) {
     pPos p;
     while (lista != NULL) {
