@@ -72,6 +72,7 @@ void Proceso (char *tr[], int splano)
 void Cmd_fin (char * arg[])  /*todos los cmd_ comparten prototipo*/
 {                            /*reciben los mismos parametros aunque no los usen*/
     vaciarMemoria();
+    vaciarCadenasSueltas();
     
     exit(0);
 }

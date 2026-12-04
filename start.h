@@ -31,6 +31,8 @@
 #include "path.h"
 #include "fichabiertos.h"
 #include "memoria.h"
+#include "cadenas.h"
+#include "segundoplano.h"
 
 #define MAXNOMBRE 1024
 

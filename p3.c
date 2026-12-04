@@ -306,7 +306,7 @@ int  main(int argc, char *argv[], char *ent[])
 {
    inicializarListaF();
    inicializarMemoria();
-   //inicializarListaProcesos
+   //*la de procesos se inicializa en el propio codigo que es dinamica
 
    puntero3main = &ent;
 
