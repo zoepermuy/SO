@@ -1437,6 +1437,8 @@ void Cmd_fork (char *tr[])
 	
 	if ((pid=fork())==0){
         vaciarProcesos2Plano();
+        vaciarCadenasSueltas();
+        vaciarMemoria();
 		printf ("ejecutando proceso %d\n", getpid());
 	}
 	else if (pid!=-1)
