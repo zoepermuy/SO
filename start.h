@@ -8,6 +8,8 @@
 #ifndef START_H
 #define START_H
 
+#define _GNU_SOURCE //para usar getresuid
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -24,6 +26,7 @@
 #include <dirent.h>
 #include <sys/shm.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 
 #include "path.h"
 #include "fichabiertos.h"

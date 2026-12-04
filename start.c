@@ -72,6 +72,7 @@ void Proceso (char *tr[], int splano)
 void Cmd_fin (char * arg[])  /*todos los cmd_ comparten prototipo*/
 {                            /*reciben los mismos parametros aunque no los usen*/
     vaciarMemoria();
+    
     exit(0);
 }
 
@@ -85,7 +86,7 @@ void Cmd_autores(char *arg[])
         printf("Logins:\n- africa.fernandez\n- zoe.permuy\n");
 }
 
-void Cmd_exec (char *arg[])
+void Cmd_ejec (char *arg[])
 {
     if (execv(Ejecutable(arg[0]),arg)==-1)
         perror ("Imposible ejecutar");
@@ -1329,4 +1330,84 @@ void Cmd_memory(char *arg[]) {
 }
 
 
-void Cmd_
+void Cmd_getuid(char *arg[]) {
+    uid_t real, efectiva, salvada;
+    struct passwd *usuario;
+    
+    //Obtener las 3 por getresuid (salvada tambien *preguntar)
+    if(getresuid(&real, &efectiva, &salvada) == -1) {
+        perror("Imposible obtener credenciales del proceso");
+        return;
+    }
+
+    //Struct passwd para poder imprimirlo como en la p1
+    usuario = getpwuid(real);
+    printf("Credencial real: %d, (%s)\n", real, (usuario==NULL)?"desconocido":usuario->pw_name);
+    usuario = getpwuid(efectiva);
+    printf("Credencial efectiva: %d, (%s)\n", efectiva, (usuario==NULL)?"desconocido":usuario->pw_name);
+    usuario = getpwuid(salvada);
+    printf("Credencial salvada: %d, (%s)\n", salvada, (usuario==NULL)?"desconocido":usuario->pw_name);
+
+}
+
+
+void Cmd_setuid(char *arg[]) {
+    uid_t uid;
+    struct passwd *usuario;
+    
+    //Si no hay suficientes argumentos actua como getuid
+    if(arg[0]==NULL) {
+        Cmd_getuid(NULL);
+        return;
+    }
+
+    if(!strcmp(arg[0], "-l")) {
+        if (arg[1]==NULL) {
+            Cmd_getuid(NULL);
+            return;
+        }
+
+        //Obtener uid_t a partir del nombre
+        if((usuario = getpwnam(arg[1])) == NULL) {
+            printf("Usuario no existente %s\n", arg[1]);
+            return;
+        }
+        uid = usuario->pw_uid;
+    } else {
+        uid = (uid_t) strtoul(arg[0], NULL, 10);
+    }
+
+    if (setuid(uid) == -1)
+        perror("Imposible cambiar credencial");
+
+}
+
+
+void Cmd_prio(char *arg[]) {
+    pid_t pid;
+    int prio;
+
+    if (arg[0]==NULL) { //muestra su propia prio sin argumentos
+        pid = getpid();
+    } else {
+        pid = atoi(arg[0]);
+    }
+
+    if (arg[0]==NULL || arg[1]==NULL) { //si faltan argumentos es mostrar
+        errno = 0;
+        //HAY QUE COMPROBAR LA SALIDA CON ERRNO PORQUE GETPRIORITY DEVUELVE -1 CON ERROR PERO PUEDE DEVOLVER -1 CON EXITO
+        if ((prio=getpriority(PRIO_PROCESS, pid))==-1 && errno!=0) {
+            perror("Imposible obtener prioridad");
+            return;
+        }
+        printf("Prioridad del proceso %d es %d\n", pid, prio);
+
+    } else { //si no es cambiar
+        prio = strtoi (arg[1], NULL, 10);
+        if (setpriority(PRIO_PROCESS, pid, prio)==-1) 
+            perror("Imposible cambiar la prioridad del proceso");
+
+            //COMPROBAR SALIDAS
+    }
+}
+
