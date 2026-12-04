@@ -43,4 +43,5 @@ typedef pPos tLista2Plano;
 
 void listar2Plano(void);
 void aniadir2Plano(void);
-void vaciarProcesos2Plano(void);
+void vaciar2Plano(void);
+void borrar2Plano(void);

@@ -79,15 +79,6 @@ static struct SEN sigstrnum[]={
 	};    /*fin array sigstrnum */
 
 
-int ValorSenal(char * sen)  /*devuelve el numero de senial a partir del nombre*/ 
-{ 
-  int i;
-  for (i=0; sigstrnum[i].nombre!=NULL; i++)
-  	if (!strcmp(sen, sigstrnum[i].nombre))
-		return sigstrnum[i].senal;
-  return -1;
-}
-
 
 char *NombreSenal(int sen)  /*devuelve el nombre senal a partir de la senal*/ 
 {			/* para sitios donde no hay sig2str*/
@@ -167,24 +158,22 @@ void listar2Plano(void) {
    }
 }
 
-void aniadir2Plano(pid_t pid, char *arg[]) {
+int aniadir2Plano(pid_t pid, char *arg[]) {
     pPos n, p;
     size_t buffercomando = 0;
     int i;
 
     //Reservar espacio para el nodo
     if ((n = malloc(sizeof(struct pNode))) == NULL) {
-      perror("Imposible anadir proceso");
-      return;
+      return -1;
     }
 
     //Medir el malloc de commandLine y hacerlo
     for (i = 0; arg[i] != NULL; i++)
       buffercomando += strlen(arg[i]) + 1;
     if ((n->commandLine = malloc(buffercomando)) == NULL) {
-      perror("Imposible anadir proceso");
       free(n);
-      return;
+      return -1;
     }
 
     n->commandLine[0] = '\0'; //para que strcat empiece por el prinicpio (por si hay basura en la reserva del malloc)
@@ -206,9 +195,10 @@ void aniadir2Plano(pid_t pid, char *arg[]) {
       for (p = PROCESOS; p->next != NULL; p = p->next);
       p->next = n;
     }
+    return 0; //fue bien
 }
 
-void vaciarSegundoPlano(void) {
+void vaciar2Plano(void) {
     pPos p;
     while (lista != NULL) {
         p = lista;
