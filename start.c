@@ -93,6 +93,28 @@ void Cmd_ejec (char *arg[])
         perror ("Imposible ejecutar");
 }
 
+void Cmd_ejecpri(char *arg[]) {
+    int prioridad;
+
+    if (arg[0]==NULL || arg[1]==NULL) {
+        printf("Uso: ejecpri prioridad ejecutable [args]\n");
+        return;
+    }
+    prioridad = atoi(arg[0]);
+    if (prioridad < 19 || prioridad > -20) { //no se si sera del todo necesario comprobar esto
+        printf("Prioridad no valida. Debe estar entre -20 y 19.\n");
+        return;
+    }
+
+    if (setpriority(PRIO_PROCESS, 0, prioridad) == -1) {
+        perror("Imposible cambiar prioridad");
+        return;
+    }
+
+    if (execv(Ejecutable(arg[1]), &arg[1]) == -1)
+        perror("Imposible ejecutar");
+}
+
 void Cmd_splano (char *arg[])
 {
   Proceso (arg,1);
@@ -1431,7 +1453,7 @@ void Cmd_deljobs(char *arg[]) {
 }
 
 
-void Cmd_fork (char *tr[])
+void Cmd_fork (char *arg[])
 {
 	pid_t pid;
 	
