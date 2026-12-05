@@ -5,7 +5,7 @@ static struct CADENASRESERVADAS C = {{NULL}, 0}; //inicializado vacío
 void registrarCadena (char *c) {
    if (C.n < MAX)
       C.cadenas[C.n++] = c;
-} ESTO VA EN OTRO ARCHIVO JDOER
+}
 
 void vaciarCadenasSueltas(void) {
    int i;

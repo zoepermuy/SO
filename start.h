@@ -71,6 +71,12 @@ void Cmd_memory(char *arg[]);
 void Cmd_read(char *arg[]);
 void Cmd_write(char *arg[]);
 void Cmd_recurse(char *arg[]);
+void Cmd_getuid(char *arg[]);
+void Cmd_setuid(char *arg[]);
+void Cmd_prio(char *arg[]);
+void Cmd_jobs(char *arg[]);
+void Cmd_deljobs(char *arg[]);
+void Cmd_fork(char *arg[]);
 
 
 

@@ -52,9 +52,6 @@ static struct COMANDO C[]={
    {"pwd", Cmd_pwd, "\tMuestra el directorio actual del shell"},
    {"chdir",Cmd_chdir, "[dir]\tCambia (o muestra) el directorio actual del shell"},
    {"authors",Cmd_autores, "[-n|-l]\tMuestra los nombres y/o logins de los autores"},
-   {"exec",Cmd_exec, "prog args...\tEjecuta un programa prog con sus argumentos"},
-   {"pplano",Cmd_pplano, "prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos"},
-   {"splano",Cmd_splano, "prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos"},
    {"path",Cmd_path, "[-add|-del|-clear|-path]..\tManipula o muestra la ruta de busqueda del shell (path)\n"
       "\t-add dir: aniade dir a la ruta de busqueda\n"
       "\t-del dir: elimina dir de la ruta de busqueda\n"
@@ -114,6 +111,30 @@ static struct COMANDO C[]={
    {"read", Cmd_read, "df addr cont\tTransfiere cont bytes del fichero descrito por df a la direccion addr"},
    {"write", Cmd_write,"df addr cont\tTransfiere cont bytes desde la direccion addr al fichero descrito por df"},
    {"recurse", Cmd_recurse, "[n]\tInvoca a la funcion recursiva n veces"},
+   {"getuid", Cmd_getuid, "\tMuestra las credenciales del proceso que ejecuta el shell"},
+   {"setuid", Cmd_setuid, "[-l] id \tCambia las credenciales del proceso que ejecuta el shell\n"
+      "\tid: establece la credencial al valor numerico id\n"
+      "\t-l id: establece la credencial a login id"},
+   {"prio", Cmd_prio, "[pid] [valor]\tMuestra o cambia la prioridad del proceso pid a valor"},
+   {"showenv", Cmd_showenv, "[-environ|-addr]\tMuestra el entorno del proceso\n"
+        "\t-environ: accede usando environ (en lugar del tercer arg de main)\n"
+        "\t-addr: muestra el valor y donde se almacenan environ y el 3er arg main"},
+   {"showvar", Cmd_showvar, "var\tMuestra el valor y las direcciones de la variable de entorno var"},
+   {"changevar", Cmd_changevar, "[-a|-e|-p] var valor\tCambia el valor de una variable de entorno\n"
+        "\t-a: accede por el tercer arg de main\n"
+        "\t-e: accede mediante environ\n"
+        "\t-p: accede mediante putenv"},
+   {"fork", Cmd_fork, "\tEl shell hace fork y queda en espera hasta que su hijo termine"},
+   {"ejec", Cmd_ejec, "VAR1 VAR2 ..prog args....[@pri]   Ejecuta, sin crear proceso,prog con argumentos en un entorno que contiene solo las variables VAR1, VAR2..."},
+   {"ejecpri", Cmd_ejecpri, "prio prog args....\t Ejecuta, sin crear proceso, prog con argumentos con la prioridad cambiada a prio"},
+   {"pplano", Cmd_pplano, "prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos"},
+   {"pplanopri", Cmd_pplanopri, "prio prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos con la prioridad cambiada a prio"},
+   {"splano", Cmd_splano, "prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos"},
+   {"splanopri", Cmd_splano, "prio prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos con la prioridad cambiada a prio"},
+   {"jobs", Cmd_jobs, "\tLista los procesos en segundo plano"},
+   {"deljobs", Cmd_deljobs, "[-term][-sig]\tElimina los procesos de la lista procesos en sp\n"
+        "\t-term: los terminados\n"
+        "\t-sig: los terminados por senal"}
    {NULL,NULL},
   };
 
