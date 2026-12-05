@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <types.h>
 #include <errno.h>
 #include <sys/resource.h>
 #include <pwd.h>
@@ -42,6 +41,9 @@ struct pNode {
 typedef pPos tLista2Plano;
 
 void listar2Plano(void);
-void aniadir2Plano(void);
+int aniadir2Plano(pid_t pid, char *arg[]);
 void vaciar2Plano(void);
-void borrar2Plano(void);
+void borrar2Plano(int estado);
+
+
+#endif

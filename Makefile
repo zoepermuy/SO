@@ -2,8 +2,8 @@ CC = gcc
 CFLAGS = -g -Wall
 
 
-p2: p2.c start.o path.o listasimple.o fichabiertos.o memoria.o cadenas.o segundoplano.o
-	$(CC) -o p2 $(CFLAGS) p2.c start.o path.o listasimple.o fichabiertos.o memoria.o cadenas.o segundoplano.o
+p3: p3.c start.o path.o listasimple.o fichabiertos.o memoria.o cadenas.o segundoplano.o
+	$(CC) -o p3 $(CFLAGS) p3.c start.o path.o listasimple.o fichabiertos.o memoria.o cadenas.o segundoplano.o
 
 start.o: start.c start.h path.h memoria.h cadenas.h segundoplano.h
 	$(CC) -c $(CFLAGS) start.c
@@ -27,7 +27,7 @@ memoria.o: memoria.c memoria.h
 	$(CC) -c $(CFLAGS) memoria.c
 
 clean:
-	rm p2 *.o
+	rm p3 *.o
 
-valgrind: p2
-	valgrind --leak-check=full --show-reachable=yes ./p2
+valgrind: p3
+	valgrind --leak-check=full --show-reachable=yes ./p3

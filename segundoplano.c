@@ -1,6 +1,6 @@
 #include "segundoplano.h"
 
-static tLista2plano PROCESOS = NULL; //se inicializa a null
+static tLista2Plano PROCESOS = NULL; //se inicializa a null
 
 struct SEN {
    char *nombre;
@@ -95,7 +95,7 @@ void actualizar(pPos p) {
    if (p->status == TP_FINISHED || p->status == TP_SIGNALED)
       return;
 
-   if (waitpid(p->pid, &estado, WNOHANG|WUNTRADED|WCONTINUED)!=p->pid)
+   if (waitpid(p->pid, &estado, WNOHANG|WUNTRACED|WCONTINUED)!=p->pid)
       return;
 
    if(WIFEXITED(estado)) { //si terminó normal
@@ -108,7 +108,7 @@ void actualizar(pPos p) {
       p->status = TP_STOPPED;
       p->value = WSTOPSIG(estado); //que señal lo paró
    } else if (WIFCONTINUED(estado)) { //si se reanudó
-      p->estado = TP_ACTIVE;
+      p->status = TP_ACTIVE;
       p->value = 0;
    }
 }
@@ -200,9 +200,9 @@ int aniadir2Plano(pid_t pid, char *arg[]) {
 
 void vaciar2Plano(void) {
     pPos p;
-    while (lista != NULL) {
-        p = lista;
-        lista = p->next;
+    while (PROCESOS != NULL) {
+        p = PROCESOS;
+        PROCESOS = p->next;
         free(p->commandLine);
         free(p);
     }

@@ -49,6 +49,7 @@ void Cmd_fin (char * arg[])  /*todos los cmd_ comparten prototipo*/
     vaciarMemoria();
     vaciar2Plano();
     vaciarCadenasSueltas();
+    PathClear();
     
     exit(0);
 }
@@ -1369,7 +1370,7 @@ void Cmd_prio(char *arg[]) {
         printf("Prioridad del proceso %d es %d\n", pid, prio);
 
     } else { //si no es cambiar
-        prio = strtoi (arg[1], NULL, 10);
+        prio = atoi(arg[1]);
         if (setpriority(PRIO_PROCESS, pid, prio)==-1) 
             perror("Imposible cambiar la prioridad del proceso");
     }
@@ -1399,9 +1400,10 @@ void Cmd_fork (char *tr[])
 	pid_t pid;
 	
 	if ((pid=fork())==0){
-        vaciarProcesos2Plano();
+        vaciar2Plano();
         vaciarCadenasSueltas();
         vaciarMemoria();
+        PathClear();
 		printf ("ejecutando proceso %d\n", getpid());
 	}
 	else if (pid!=-1)

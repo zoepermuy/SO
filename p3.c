@@ -38,132 +38,6 @@ struct COMANDO{
   char * help;
 };
 
-/**************************SHELL**************************/
-
-
-void Cmd_help (char *arg[]);
-
-static struct COMANDO C[]={
-   {"fin",Cmd_fin, "\tTermina la ejecucion del shell"},
-   {"exit",Cmd_fin, "\tTermina la ejecucion del shell"},
-   {"quit",Cmd_fin, "\tTermina la ejecucion del shell"},
-   {"bye",Cmd_fin, "\tTermina la ejecucion del shell"},
-   {"pid",Cmd_pid, "[-p]\tMuestra el pid del shell o de su proceso padre"},
-   {"pwd", Cmd_pwd, "\tMuestra el directorio actual del shell"},
-   {"chdir",Cmd_chdir, "[dir]\tCambia (o muestra) el directorio actual del shell"},
-   {"authors",Cmd_autores, "[-n|-l]\tMuestra los nombres y/o logins de los autores"},
-   {"path",Cmd_path, "[-add|-del|-clear|-path]..\tManipula o muestra la ruta de busqueda del shell (path)\n"
-      "\t-add dir: aniade dir a la ruta de busqueda\n"
-      "\t-del dir: elimina dir de la ruta de busqueda\n"
-      "\t-clear: vacia la ruta de busqueda\n"
-      "\t-path: importa el PATH en la ruta de busqueda\n"
-      "\t-show: imprime por pantalla el contenido de PATH\n"
-      "\t-clear: borra el contenido de PATH"},
-   {"importpath",Cmd_importpath, "\tImporta el PATH en la ruta de busqueda"},
-   {"where",Cmd_where, "file\tDice en que directorio esta el fichero file"},
-   {"date", Cmd_date, "[-d|-t]\tMuestra la fecha y/o la hora actual"},
-   {"sysinfo", Cmd_sysinfo, "\tMuestra informacion de la maquina donde corre el shell"},
-   {"help", Cmd_help, "[cmd]\tLista todos los comandos disponibles o da informacion sobre el comando cmd"},
-   {"open", Cmd_open, "[file m1 m2]\tAbre el fichero fich y lo añade a la lista de ficheros abiertos del shell\n"
-      "\tm1, m2.. es el modo de apertura (or bit a bit de los siguientes)\n"
-      "\tcr: O_CREAT\tap: O_APPEND\n"
-      "\tex: O_EXCL\tro: O_RDONLY\n"
-      "\trw: O_RDWR\two: O_WRONLY\n"
-      "\ttr: O_TRUNC"},
-   {"close", Cmd_close, "df [-f]\tCierra el descriptor df y lo elimina de la lista de ficheros abiertos\n"
-      "\t-f: cierra el descriptor aunque corresponda a un mapeo activo"},
-   {"dup", Cmd_dup, "df\tDuplica el descriptor de fichero df y aniade una nueva entrada a la lista ficheros abiertos"},
-   {"lseek", Cmd_lseek, "df off ref\tPosiciona el offset en df en off. ref es la referencia:\n"
-      "\tSEEK_SET principio fichero\n"
-      "\tSEEK_CUR posicion actual\n"
-      "\tSEEK_END final del fichero"},
-   {"listopen", Cmd_listopen, "Muestra la lista de ficheros abiertos"},
-   {"readstr", Cmd_readstr, "df cont\tLee cont bytes del fichero con descriptor df y los muestra en pantalla"},
-   {"writestr", Cmd_writestr, "df string\tEscribe el string string en el fichero descrito por df"},
-   {"makefile", Cmd_makefile, "[name]\tCrea un fichero de nombre name"},
-   {"makedir", Cmd_makedir, "[name]\tCrea un directorio de nombre name"},
-   {"delete", Cmd_delete, "[name1 name2 ..]\tBorra ficheros o directorios vacios"},
-   {"deltree", Cmd_deltree, "[name1 name2 ..]\tBorra ficheros o directorios no vacios recursivamente"},
-   {"listfile", Cmd_listfile, "[-long][-link][-acc] n1 n2 ..\tLista ficheros;\n"
-      "\t-long: listado largo\n"
-      "\t-acc: accesstime\n"
-      "\t-link: si es enlace simbolico, el path contenido"},
-   {"list", Cmd_list, "[-reca][-recb][-hid][-long][-link][-acc] n1 n2 ..\t Lista contenidos de directorios\n"
-      "\t-long: listado largo\n"
-      "\t-hid: incluye los ficheros ocultos\n"
-      "\t-recb: recursivo (antes)\n"
-      "\t-reca: recursivo (despues)\n"
-      "\t-acc: accesstime\n"
-      "\t-link: si es enlace simbolico, el path contenido"},
-   {"allocate", Cmd_allocate, "[-malloc][-shared][-createshared][-mmap] tam\tReserva bloques de memoria"},
-   {"deallocate", Cmd_deallocate, "[-malloc][-shared][-mmap][-delkey][addr]\tLibera bloques de memoria"},
-   {"memfill", Cmd_memfill, "addr cont hcode\tRellena cont bytes de memoria con el valor hcode"},
-   {"memdump", Cmd_memdump, "addr cont\tMuestra cont bytes de memoria en caracteres y valores hexadecimales"},
-   {"i-o", Cmd_io, "[read|write] [-o] fiche addr cont\n"
-      "\tread fich addr cont: Lee cont bytes desde fich a addr\n"
-      "\twrite [-o] fich addr cont: Escribe cont bytes desde addr a fich. -o para sobreescribir"},
-   {"memory", Cmd_memory, "[-blocks|-funcs|-vars|-all|-pmap] ..\tMuestra muestra detalles de la memoria del proceso\n"
-      "\t-blocks: los bloques de memoria asignados\n"
-      "\t-funcs: las direcciones de las funciones\n"
-      "\t-vars: las direcciones de las variables\n"
-      "\t-all: todo\n"
-      "\t-pmap: muestra la salida del comando pmap(o similar)"},
-   {"read", Cmd_read, "df addr cont\tTransfiere cont bytes del fichero descrito por df a la direccion addr"},
-   {"write", Cmd_write,"df addr cont\tTransfiere cont bytes desde la direccion addr al fichero descrito por df"},
-   {"recurse", Cmd_recurse, "[n]\tInvoca a la funcion recursiva n veces"},
-   {"getuid", Cmd_getuid, "\tMuestra las credenciales del proceso que ejecuta el shell"},
-   {"setuid", Cmd_setuid, "[-l] id \tCambia las credenciales del proceso que ejecuta el shell\n"
-      "\tid: establece la credencial al valor numerico id\n"
-      "\t-l id: establece la credencial a login id"},
-   {"prio", Cmd_prio, "[pid] [valor]\tMuestra o cambia la prioridad del proceso pid a valor"},
-   {"showenv", Cmd_showenv, "[-environ|-addr]\tMuestra el entorno del proceso\n"
-        "\t-environ: accede usando environ (en lugar del tercer arg de main)\n"
-        "\t-addr: muestra el valor y donde se almacenan environ y el 3er arg main"},
-   {"showvar", Cmd_showvar, "var\tMuestra el valor y las direcciones de la variable de entorno var"},
-   {"changevar", Cmd_changevar, "[-a|-e|-p] var valor\tCambia el valor de una variable de entorno\n"
-        "\t-a: accede por el tercer arg de main\n"
-        "\t-e: accede mediante environ\n"
-        "\t-p: accede mediante putenv"},
-   {"fork", Cmd_fork, "\tEl shell hace fork y queda en espera hasta que su hijo termine"},
-   {"ejec", Cmd_ejec, "VAR1 VAR2 ..prog args....[@pri]   Ejecuta, sin crear proceso,prog con argumentos en un entorno que contiene solo las variables VAR1, VAR2..."},
-   {"ejecpri", Cmd_ejecpri, "prio prog args....\t Ejecuta, sin crear proceso, prog con argumentos con la prioridad cambiada a prio"},
-   {"pplano", Cmd_pplano, "prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos"},
-   {"pplanopri", Cmd_pplanopri, "prio prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos con la prioridad cambiada a prio"},
-   {"splano", Cmd_splano, "prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos"},
-   {"splanopri", Cmd_splano, "prio prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos con la prioridad cambiada a prio"},
-   {"jobs", Cmd_jobs, "\tLista los procesos en segundo plano"},
-   {"deljobs", Cmd_deljobs, "[-term][-sig]\tElimina los procesos de la lista procesos en sp\n"
-        "\t-term: los terminados\n"
-        "\t-sig: los terminados por senal"}
-   {NULL,NULL},
-  };
-
-
-
-
-void Cmd_help (char *arg[])
-{
-   int i;
-   if (arg[0]==NULL) { //Listar posibles comandos
-      printf("Cmds disponibles: ");
-      for (i=0; C[i].nombre!=NULL; i++) {
-         printf("%s ", C[i].nombre);
-      }
-      printf("\n");
-   }
-
-   else {
-      for (i=0; C[i].nombre!=NULL; i++) {
-         if (!strcmp(C[i].nombre, arg[0])) {
-            printf("%s:%s\n", C[i].nombre, C[i].help);
-            return;
-         }
-      }
-      printf("%s: no encontrado\n", arg[0]);
-   }
-}
-
-
 /* PRACTICA 3: SHOWENV */
 void MuestraEntorno (char **entorno, char * nombre_entorno) //entorno.c
 {
@@ -324,7 +198,9 @@ void Cmd_ejecpri (char *arg[]) {
    }
 
    if (setpriority(PRIO_PROCESS, 0, atoi(arg[0])) ==-1) {
-      perror("Imposible cambiar prioridad"); //el shell de referencia aun asi no retorna
+      perror("Imposible cambiar prioridad");
+      perror("Imposible ejecutar");
+      return;
    }
    Cmd_ejec(arg+1);
 }
@@ -342,30 +218,34 @@ void Proceso (char *tr[], int splano, int darPrio, int prio)
 
    if (pid==0){  /*proceso hijo*/
       if (darPrio && setpriority(PRIO_PROCESS, 0, prio) ==-1) {
-         perror("Imposible cambiar prioridad"); //avisa pero ejecuta igual
-         Cmd_ejec (tr);
-         vaciarProcesos2Plano(); //si llega aqui es que el hijo ha fallado
-         vaciarCadenasSueltas();
-         vaciarMemoria();
-         exit(255); /*por si falla exec*/
+         perror("Imposible cambiar prioridad");
+         perror("No ejecutado");
       }
+      else
+         Cmd_ejec (tr);
+      vaciar2Plano(); //si llega aqui es que el hijo ha fallado
+      vaciarCadenasSueltas();
+      vaciarMemoria();
+      PathClear();
+      exit(255); /*por si falla exec o la prioridad*/
+   
    }
     /* PADRE */
    if (splano)  {
       if(aniadir2Plano(pid, tr) == -1)
             perror("Imposible anadir proceso a la lista");
-    }
+    } else
       waitpid(pid,NULL,0);
 }
 
 
 void Cmd_splano (char *arg[])
 {
-  Proceso (arg,0,0,0);
+  Proceso (arg,1,0,0);
 }
 void Cmd_pplano (char *arg[])
 {
-  Proceso(arg,1,0,0);
+  Proceso(arg,0,0,0);
 }
 void Cmd_pplanopri (char *arg[]) {
    if (arg[0] == NULL)
@@ -378,7 +258,132 @@ void Cmd_splanopri(char *arg[]) {
    Proceso(arg+1, 1,1, atoi(arg[0]));
 }
 
-/* LEER LA ENTRADA Y ESO */
+/**************************SHELL**************************/
+
+
+void Cmd_help (char *arg[]);
+
+static struct COMANDO C[]={
+   {"fin",Cmd_fin, "\tTermina la ejecucion del shell"},
+   {"exit",Cmd_fin, "\tTermina la ejecucion del shell"},
+   {"quit",Cmd_fin, "\tTermina la ejecucion del shell"},
+   {"bye",Cmd_fin, "\tTermina la ejecucion del shell"},
+   {"pid",Cmd_pid, "[-p]\tMuestra el pid del shell o de su proceso padre"},
+   {"pwd", Cmd_pwd, "\tMuestra el directorio actual del shell"},
+   {"chdir",Cmd_chdir, "[dir]\tCambia (o muestra) el directorio actual del shell"},
+   {"authors",Cmd_autores, "[-n|-l]\tMuestra los nombres y/o logins de los autores"},
+   {"path",Cmd_path, "[-add|-del|-clear|-path]..\tManipula o muestra la ruta de busqueda del shell (path)\n"
+      "\t-add dir: aniade dir a la ruta de busqueda\n"
+      "\t-del dir: elimina dir de la ruta de busqueda\n"
+      "\t-clear: vacia la ruta de busqueda\n"
+      "\t-path: importa el PATH en la ruta de busqueda\n"
+      "\t-show: imprime por pantalla el contenido de PATH\n"
+      "\t-clear: borra el contenido de PATH"},
+   {"importpath",Cmd_importpath, "\tImporta el PATH en la ruta de busqueda"},
+   {"where",Cmd_where, "file\tDice en que directorio esta el fichero file"},
+   {"date", Cmd_date, "[-d|-t]\tMuestra la fecha y/o la hora actual"},
+   {"sysinfo", Cmd_sysinfo, "\tMuestra informacion de la maquina donde corre el shell"},
+   {"help", Cmd_help, "[cmd]\tLista todos los comandos disponibles o da informacion sobre el comando cmd"},
+   {"open", Cmd_open, "[file m1 m2]\tAbre el fichero fich y lo añade a la lista de ficheros abiertos del shell\n"
+      "\tm1, m2.. es el modo de apertura (or bit a bit de los siguientes)\n"
+      "\tcr: O_CREAT\tap: O_APPEND\n"
+      "\tex: O_EXCL\tro: O_RDONLY\n"
+      "\trw: O_RDWR\two: O_WRONLY\n"
+      "\ttr: O_TRUNC"},
+   {"close", Cmd_close, "df [-f]\tCierra el descriptor df y lo elimina de la lista de ficheros abiertos\n"
+      "\t-f: cierra el descriptor aunque corresponda a un mapeo activo"},
+   {"dup", Cmd_dup, "df\tDuplica el descriptor de fichero df y aniade una nueva entrada a la lista ficheros abiertos"},
+   {"lseek", Cmd_lseek, "df off ref\tPosiciona el offset en df en off. ref es la referencia:\n"
+      "\tSEEK_SET principio fichero\n"
+      "\tSEEK_CUR posicion actual\n"
+      "\tSEEK_END final del fichero"},
+   {"listopen", Cmd_listopen, "Muestra la lista de ficheros abiertos"},
+   {"readstr", Cmd_readstr, "df cont\tLee cont bytes del fichero con descriptor df y los muestra en pantalla"},
+   {"writestr", Cmd_writestr, "df string\tEscribe el string string en el fichero descrito por df"},
+   {"makefile", Cmd_makefile, "[name]\tCrea un fichero de nombre name"},
+   {"makedir", Cmd_makedir, "[name]\tCrea un directorio de nombre name"},
+   {"delete", Cmd_delete, "[name1 name2 ..]\tBorra ficheros o directorios vacios"},
+   {"deltree", Cmd_deltree, "[name1 name2 ..]\tBorra ficheros o directorios no vacios recursivamente"},
+   {"listfile", Cmd_listfile, "[-long][-link][-acc] n1 n2 ..\tLista ficheros;\n"
+      "\t-long: listado largo\n"
+      "\t-acc: accesstime\n"
+      "\t-link: si es enlace simbolico, el path contenido"},
+   {"list", Cmd_list, "[-reca][-recb][-hid][-long][-link][-acc] n1 n2 ..\t Lista contenidos de directorios\n"
+      "\t-long: listado largo\n"
+      "\t-hid: incluye los ficheros ocultos\n"
+      "\t-recb: recursivo (antes)\n"
+      "\t-reca: recursivo (despues)\n"
+      "\t-acc: accesstime\n"
+      "\t-link: si es enlace simbolico, el path contenido"},
+   {"allocate", Cmd_allocate, "[-malloc][-shared][-createshared][-mmap] tam\tReserva bloques de memoria"},
+   {"deallocate", Cmd_deallocate, "[-malloc][-shared][-mmap][-delkey][addr]\tLibera bloques de memoria"},
+   {"memfill", Cmd_memfill, "addr cont hcode\tRellena cont bytes de memoria con el valor hcode"},
+   {"memdump", Cmd_memdump, "addr cont\tMuestra cont bytes de memoria en caracteres y valores hexadecimales"},
+   {"i-o", Cmd_io, "[read|write] [-o] fiche addr cont\n"
+      "\tread fich addr cont: Lee cont bytes desde fich a addr\n"
+      "\twrite [-o] fich addr cont: Escribe cont bytes desde addr a fich. -o para sobreescribir"},
+   {"memory", Cmd_memory, "[-blocks|-funcs|-vars|-all|-pmap] ..\tMuestra muestra detalles de la memoria del proceso\n"
+      "\t-blocks: los bloques de memoria asignados\n"
+      "\t-funcs: las direcciones de las funciones\n"
+      "\t-vars: las direcciones de las variables\n"
+      "\t-all: todo\n"
+      "\t-pmap: muestra la salida del comando pmap(o similar)"},
+   {"read", Cmd_read, "df addr cont\tTransfiere cont bytes del fichero descrito por df a la direccion addr"},
+   {"write", Cmd_write,"df addr cont\tTransfiere cont bytes desde la direccion addr al fichero descrito por df"},
+   {"recurse", Cmd_recurse, "[n]\tInvoca a la funcion recursiva n veces"},
+   {"getuid", Cmd_getuid, "\tMuestra las credenciales del proceso que ejecuta el shell"},
+   {"setuid", Cmd_setuid, "[-l] id \tCambia las credenciales del proceso que ejecuta el shell\n"
+      "\tid: establece la credencial al valor numerico id\n"
+      "\t-l id: establece la credencial a login id"},
+   {"prio", Cmd_prio, "[pid] [valor]\tMuestra o cambia la prioridad del proceso pid a valor"},
+   {"showenv", Cmd_showenv, "[-environ|-addr]\tMuestra el entorno del proceso\n"
+        "\t-environ: accede usando environ (en lugar del tercer arg de main)\n"
+        "\t-addr: muestra el valor y donde se almacenan environ y el 3er arg main"},
+   {"showvar", Cmd_showvar, "var\tMuestra el valor y las direcciones de la variable de entorno var"},
+   {"changevar", Cmd_changevar, "[-a|-e|-p] var valor\tCambia el valor de una variable de entorno\n"
+        "\t-a: accede por el tercer arg de main\n"
+        "\t-e: accede mediante environ\n"
+        "\t-p: accede mediante putenv"},
+   {"fork", Cmd_fork, "\tEl shell hace fork y queda en espera hasta que su hijo termine"},
+   {"ejec", Cmd_ejec, "VAR1 VAR2 ..prog args....[@pri]   Ejecuta, sin crear proceso,prog con argumentos en un entorno que contiene solo las variables VAR1, VAR2..."},
+   {"ejecpri", Cmd_ejecpri, "prio prog args....\t Ejecuta, sin crear proceso, prog con argumentos con la prioridad cambiada a prio"},
+   {"pplano", Cmd_pplano, "prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos"},
+   {"pplanopri", Cmd_pplanopri, "prio prog args...\tCrea un proceso que ejecuta en primer plano prog con argumentos con la prioridad cambiada a prio"},
+   {"splano", Cmd_splano, "prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos"},
+   {"splanopri", Cmd_splanopri, "prio prog args...\tCrea un proceso que ejecuta en segundo plano prog con argumentos con la prioridad cambiada a prio"},
+   {"jobs", Cmd_jobs, "\tLista los procesos en segundo plano"},
+   {"deljobs", Cmd_deljobs, "[-term][-sig]\tElimina los procesos de la lista procesos en sp\n"
+        "\t-term: los terminados\n"
+        "\t-sig: los terminados por senal"},
+   {NULL,NULL},
+  };
+
+
+
+
+void Cmd_help (char *arg[])
+{
+   int i;
+   if (arg[0]==NULL) { //Listar posibles comandos
+      printf("Cmds disponibles: ");
+      for (i=0; C[i].nombre!=NULL; i++) {
+         printf("%s ", C[i].nombre);
+      }
+      printf("\n");
+   }
+
+   else {
+      for (i=0; C[i].nombre!=NULL; i++) {
+         if (!strcmp(C[i].nombre, arg[0])) {
+            printf("%s:%s\n", C[i].nombre, C[i].help);
+            return;
+         }
+      }
+      printf("%s: no encontrado\n", arg[0]);
+   }
+}
+
+
 
 void DecidirComando (char *tr[])
 {
