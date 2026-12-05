@@ -124,6 +124,38 @@ void Cmd_pplano (char *arg[])
   Proceso(arg,0);
 }
 
+void Cmd_pplanopri (char *arg[]) {
+    pid_t pid;
+    int prioridad;
+
+    if (arg[0]==NULL || arg[1]==NULL) {
+        printf("Uso: pplanopri prioridad ejecutable [args]\n");
+        return;
+    }
+
+    prioridad = atoi(arg[0]);
+    if (prioridad < 19 || prioridad > -20) { 
+        printf("Prioridad no valida. Debe estar entre -20 y 19.\n");
+        return;
+    }
+
+    if ((pid=fork())==-1){
+        perror ("Imposible crear proceso");
+        return;
+    }
+
+    if (pid==0) {  //proceso hijo
+        if (setpriority(PRIO_PROCESS, 0, prioridad) == -1) {
+            perror("Imposible cambiar prioridad");
+            exit(255);
+        }
+
+        Cmd_exec(arg +1); //ejecutar el comando con los argumentos restantes
+        exit(255); //por si falla exec
+    }
+    waitpid(pid, NULL, 0); //esperar al hijo
+}
+
 void Cmd_chdir (char * arg[])
 {
    if (arg[0]==NULL)
