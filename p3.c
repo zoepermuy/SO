@@ -270,6 +270,94 @@ void Cmd_changevar(char *arg[]) {
 }
 
 
+/* EJEC */
+void Cmd_ejec(char *arg[]) {
+   int nv = 0, i;
+   char **env = environ;
+
+   //buscar a que altura de la entrada esta el ejecutable
+   while (arg[nv] != NULL && BuscarVariable(arg[nv], environ) != -1)
+      nv++;
+
+   if (nv>0) { //si el usuario metio variables de entorno
+      char *cogerVariables[nv+1];
+      for(i=0; i<nv; i++) {
+         cogerVariables[i] = environ[BuscarVariable(arg[i], environ)];
+      }
+      cogerVariables[nv] = NULL;
+      env = cogerVariables;
+
+   } else
+      env = environ; //si no, se pasa environ completo
+
+   //llamada a execve
+   if (execve(Ejecutable(arg[nv]), arg+nv, env)==-1)
+      perror("Imposible ejecutar");
+}
+
+
+/* EJECPRI */
+void Cmd_ejecpri (char *arg[]) {
+   if(arg[0]==NULL) {
+      return; //shell de referencia no hace nada
+   }
+
+   if (setpriority(PRIO_PROCESS, 0, atoi(arg[0])) ==-1) {
+      perror("Imposible cambiar prioridad"); //el shell de referencia aun asi no retorna
+   }
+   Cmd_ejec(arg+1);
+}
+
+/* PPLANO Y SPLANO */
+
+void Proceso (char *tr[], int splano, int darPrio, int prio)
+{
+   pid_t pid;
+
+   if ((pid=fork())==-1){
+      perror ("Imposible crear proceso");
+      return;
+      }
+
+   if (pid==0){  /*proceso hijo*/
+      if (darPrio && setpriority(PRIO_PROCESS, 0, prio) ==-1) {
+         perror("Imposible cambiar prioridad"); //avisa pero ejecuta igual
+         Cmd_ejec (tr);
+         vaciarProcesos2Plano(); //si llega aqui es que el hijo ha fallado
+         vaciarCadenasSueltas();
+         vaciarMemoria();
+         exit(255); /*por si falla exec*/
+      }
+   }
+    /* PADRE */
+   if (splano)  {
+      if(aniadir2Plano(pid, tr) == -1)
+            perror("Imposible anadir proceso a la lista");
+    }
+      waitpid(pid,NULL,0);
+}
+
+
+void Cmd_splano (char *arg[])
+{
+  Proceso (arg,0,0,0);
+}
+void Cmd_pplano (char *arg[])
+{
+  Proceso(arg,1,0,0);
+}
+void Cmd_pplanopri (char *arg[]) {
+   if (arg[0] == NULL)
+      return;
+   Proceso(arg+1, 0, 1, atoi(arg[0]));
+}
+void Cmd_splanopri(char *arg[]) {
+   if(arg[0]== NULL) 
+      return;
+   Proceso(arg+1, 1,1, atoi(arg[0]));
+}
+
+/* LEER LA ENTRADA Y ESO */
 
 void DecidirComando (char *tr[])
 {

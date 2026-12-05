@@ -38,40 +38,16 @@ void MostrarDirActual()
        printf ("%s\n",dir);
 }
 
-int ComprobarSegundoPlano (char *tr[])
-{
-    int i;
-    for (i=0; tr[i]!=NULL;i++)
-        if (!strcmp(tr[i],"&")){ /*& indica segundo plano*/ 
-            tr[i]=NULL;         /*es el ultimo argumento*/
-            return i;       /*si solo hay un & no se ejecuta nada en pplano*/
-            }
-    return 0;
-}
 
 
-void Proceso (char *tr[], int splano)
-{
-   pid_t pid;
-   void Cmd_exec (char **);
-   int background=splano || ComprobarSegundoPlano(tr);
-   if ((pid=fork())==-1){
-        perror ("Imposible crear proceso");
-        return;
-        }
-  if (pid==0){  /*proceso hijo*/
-    Cmd_exec (tr);
-    exit(255); /*por si falla exec*/
-    }
-  if (!background) 
-    waitpid(pid,NULL,0);
-}
+
 
 /*********************************************/
 /*************COMANDOS DEL SHELL************************/
 void Cmd_fin (char * arg[])  /*todos los cmd_ comparten prototipo*/
 {                            /*reciben los mismos parametros aunque no los usen*/
     vaciarMemoria();
+    vaciar2Plano();
     vaciarCadenasSueltas();
     
     exit(0);
@@ -87,106 +63,7 @@ void Cmd_autores(char *arg[])
         printf("Logins:\n- africa.fernandez\n- zoe.permuy\n");
 }
 
-void Cmd_ejec (char *arg[])
-{
-    if (execv(Ejecutable(arg[0]),arg)==-1)
-        perror ("Imposible ejecutar");
-}
 
-void Cmd_ejecpri(char *arg[]) {
-    int prioridad;
-
-    if (arg[0]==NULL || arg[1]==NULL) {
-        printf("Uso: ejecpri prioridad ejecutable [args]\n");
-        return;
-    }
-    prioridad = atoi(arg[0]);
-    if (prioridad < 19 || prioridad > -20) { //no se si sera del todo necesario comprobar esto
-        printf("Prioridad no valida. Debe estar entre -20 y 19.\n");
-        return;
-    }
-
-    if (setpriority(PRIO_PROCESS, 0, prioridad) == -1) {
-        perror("Imposible cambiar prioridad");
-        return;
-    }
-
-    if (execv(Ejecutable(arg[1]), &arg[1]) == -1)
-        perror("Imposible ejecutar");
-}
-
-void Cmd_splano (char *arg[])
-{
-  Proceso (arg,1);
-}
-
-void splanopri (char *arg[]) {
-    pid_t pid;
-    int prioridad;
-
-    if (arg[0]==NULL || arg[1]==NULL) {
-        printf("Uso: splanopri prioridad ejecutable [args]\n");
-        return;
-    }
-
-    prioridad = atoi(arg[0]);
-    if (prioridad < 19 || prioridad > -20) { 
-        printf("Prioridad no valida. Debe estar entre -20 y 19.\n");
-        return;
-    }
-
-    if ((pid=fork())==-1){
-        perror ("Imposible crear proceso");
-        return;
-    }
-
-    if (pid==0) {  //proceso hijo
-        if (setpriority(PRIO_PROCESS, 0, prioridad) == -1) {
-            perror("Imposible cambiar prioridad");
-            exit(255);
-        }
-
-        Cmd_exec(arg +1); //ejecutar el comando con los argumentos restantes
-        exit(255); //por si falla exec
-    }
-} //no esperamos al hijo porque es segundo plano
-
-void Cmd_pplano (char *arg[])
-{
-  Proceso(arg,0);
-}
-
-void Cmd_pplanopri (char *arg[]) {
-    pid_t pid;
-    int prioridad;
-
-    if (arg[0]==NULL || arg[1]==NULL) {
-        printf("Uso: pplanopri prioridad ejecutable [args]\n");
-        return;
-    }
-
-    prioridad = atoi(arg[0]);
-    if (prioridad < 19 || prioridad > -20) { 
-        printf("Prioridad no valida. Debe estar entre -20 y 19.\n");
-        return;
-    }
-
-    if ((pid=fork())==-1){
-        perror ("Imposible crear proceso");
-        return;
-    }
-
-    if (pid==0) {  //proceso hijo
-        if (setpriority(PRIO_PROCESS, 0, prioridad) == -1) {
-            perror("Imposible cambiar prioridad");
-            exit(255);
-        }
-
-        Cmd_exec(arg +1); //ejecutar el comando con los argumentos restantes
-        exit(255); //por si falla exec
-    }
-    waitpid(pid, NULL, 0); //esperar al hijo
-}
 
 void Cmd_chdir (char * arg[])
 {
@@ -1517,7 +1394,7 @@ void Cmd_deljobs(char *arg[]) {
 }
 
 
-void Cmd_fork (char *arg[])
+void Cmd_fork (char *tr[])
 {
 	pid_t pid;
 	
